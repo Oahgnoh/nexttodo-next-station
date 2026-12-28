@@ -1,4 +1,4 @@
-# A tag such as v0.1.0 publishes the installable plugin.zip used by NextTodo.
+# Tags publish the same deterministic plugin.zip as a local build.
 name: Release
 
 on:
@@ -16,16 +16,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: The tag matches plugin.json
         run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./plugin.json").version')"
-      - name: Pack the theme
-        run: zip -q -X -9 -r plugin.zip plugin.json icon.svg README.md README.en.md screenshots/day.png screenshots/graph-day.png images icons sounds
-      - name: Validate the installable package
-        run: npx --yes @nexttodo/plugin@1.8.0 check plugin.zip --strict
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Test, build and validate the installable package
+        run: |
+          pnpm test
+          pnpm build
+          pnpm check
       - name: Publish the GitHub Release
-        run: gh release create "$GITHUB_REF_NAME" plugin.zip --verify-tag --notes-from-tag
+        run: gh release create "$GITHUB_REF_NAME" dist/plugin.zip --verify-tag --notes-from-tag
         env:
           GH_TOKEN: ${{ github.token }}
