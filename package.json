@@ -1,0 +1,19 @@
+{
+  "name": "next-station-theme",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "assets": "node tools/assets.mjs",
+    "build": "nexttodo-plugin build",
+    "check": "nexttodo-plugin check --strict",
+    "dev": "nexttodo-plugin dev",
+    "test": "node tools/test.mjs"
+  },
+  "devDependencies": {
+    "@nexttodo/plugin": "1.8.0",
+    "@resvg/resvg-js": "2.6.2",
+    "playwright-core": "^1.57.0",
+    "vite": "^8.3.5"
+  }
+}
