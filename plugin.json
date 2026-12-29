@@ -4,8 +4,8 @@
     "en": "Next Station"
   },
   "description": {
-    "zh": "五条线路，五款昼夜列车与站台。沿地铁图查看事项依赖，听轻柔到站音。",
-    "en": "Five railway lines with day and night trains and platforms, a metro-style dependency graph and gentle chimes."
+    "zh": "从中央站换乘五条线路，沿昼夜风景和地铁图查看事项依赖，听轻柔到站音。",
+    "en": "Switch lines at Central Station, with five day and night landscapes, a metro-style task graph and gentle chimes."
   },
   "author": {
     "name": "Oahgnoh",
@@ -29,8 +29,8 @@
     {
       "id": "next-station",
       "name": {
-        "zh": "下一站 · 01 云城线",
-        "en": "Next Station · 01 Skyline"
+        "zh": "下一站",
+        "en": "Next Station"
       },
       "base": "default",
       "light": {
@@ -39,10 +39,6 @@
         "surface-container": "#E9EFF6",
         "surface-high": "#E2EAF3",
         "group": "#FFFFFF",
-        "background-1": "#E9F1FC",
-        "background-2": "#F5F8FB",
-        "background-3": "#F7F9FC",
-        "background-4": "#EFF5F4",
         "text": "#14243D",
         "text-variant": "#465A72",
         "outline": "#5E7288",
@@ -78,10 +74,6 @@
         "surface-container": "#17273C",
         "surface-high": "#21324B",
         "group": "#142238",
-        "background-1": "#102039",
-        "background-2": "#0A1425",
-        "background-3": "#091322",
-        "background-4": "#0F242F",
         "text": "#F0F5FF",
         "text-variant": "#B6C7DD",
         "outline": "#9AACBF",
@@ -190,6 +182,249 @@
         "due": "icons/due.svg",
         "tag": "icons/tag.svg"
       },
+      "sounds": {
+        "done": "sounds/done.wav",
+        "unlock": "sounds/unlock.wav",
+        "clear": "sounds/clear.wav"
+      },
+      "options": [
+        {
+          "id": "line",
+          "name": {
+            "zh": "换乘线路",
+            "en": "Switch line"
+          },
+          "choices": [
+            {
+              "id": "city",
+              "name": {
+                "zh": "01 云城线 · 云端塔",
+                "en": "01 Skyline · Cloud Tower"
+              },
+              "images": {
+                "light": "images/city-day.png",
+                "dark": "images/city-night.png"
+              }
+            },
+            {
+              "id": "forest",
+              "name": {
+                "zh": "02 松岭线 · 松林谷",
+                "en": "02 Pine Ridge · Pine Valley"
+              },
+              "light": {
+                "surface": "#f5f9f8",
+                "primary": "#006452",
+                "primary-container": "#e0ecea",
+                "on-primary-container": "#172941",
+                "selection": "#dbe9e7",
+                "on-selection": "#112337",
+                "inverse-primary": "#62D9BE",
+                "rail": "#4d9386",
+                "graph-ready": "#d1e3e0",
+                "graph-done": "#E3EAF4",
+                "graph-edge": "#006452",
+                "chart-1": "#006452",
+                "chart-3": "#164ECA"
+              },
+              "dark": {
+                "surface": "#16273b",
+                "primary": "#62D9BE",
+                "on-primary": "#00382F",
+                "primary-container": "#274e58",
+                "on-primary-container": "#F1F7FF",
+                "selection": "#224350",
+                "on-selection": "#FFF6EE",
+                "inverse-primary": "#006452",
+                "rail": "#4ba296",
+                "graph-ready": "#28505a",
+                "graph-done": "#20334E",
+                "graph-edge": "#62D9BE",
+                "chart-1": "#62D9BE",
+                "chart-3": "#89BBFF"
+              },
+              "images": {
+                "light": "images/forest-day.png",
+                "dark": "images/forest-night.png"
+              }
+            },
+            {
+              "id": "bay",
+              "name": {
+                "zh": "03 橘湾线 · 灯塔湾",
+                "en": "03 Citrus Bay · Beacon Bay"
+              },
+              "light": {
+                "surface": "#fcf7f5",
+                "primary": "#AF430D",
+                "primary-container": "#f5e8e2",
+                "on-primary-container": "#172941",
+                "selection": "#f4e5dd",
+                "on-selection": "#112337",
+                "inverse-primary": "#FFAB78",
+                "rail": "#c77b56",
+                "graph-ready": "#f1ddd3",
+                "graph-edge": "#AF430D",
+                "chart-1": "#AF430D",
+                "chart-2": "#164ECA"
+              },
+              "dark": {
+                "surface": "#1a253a",
+                "primary": "#FFAB78",
+                "on-primary": "#481E08",
+                "primary-container": "#4c4347",
+                "on-primary-container": "#F1F7FF",
+                "selection": "#3e3b44",
+                "on-selection": "#FFF6EE",
+                "inverse-primary": "#AF430D",
+                "rail": "#b98265",
+                "graph-ready": "#4f4448",
+                "graph-edge": "#FFAB78",
+                "chart-1": "#FFAB78",
+                "chart-2": "#89BBFF"
+              },
+              "images": {
+                "light": "images/bay-day.png",
+                "dark": "images/bay-night.png"
+              }
+            },
+            {
+              "id": "orbit",
+              "name": {
+                "zh": "04 星轨线 · 天文台",
+                "en": "04 Orbit · Observatory"
+              },
+              "light": {
+                "surface": "#f9f7fc",
+                "primary": "#6440B2",
+                "primary-container": "#ece8f6",
+                "on-primary-container": "#172941",
+                "selection": "#e9e4f4",
+                "on-selection": "#112337",
+                "inverse-primary": "#C3A5FF",
+                "rail": "#9379c9",
+                "graph-ready": "#e3ddf1",
+                "graph-edge": "#6440B2",
+                "chart-1": "#6440B2",
+                "chart-4": "#164ECA"
+              },
+              "dark": {
+                "surface": "#18253d",
+                "primary": "#C3A5FF",
+                "on-primary": "#2D145C",
+                "primary-container": "#3e4168",
+                "on-primary-container": "#F1F7FF",
+                "selection": "#343a5c",
+                "on-selection": "#FFF6EE",
+                "inverse-primary": "#6440B2",
+                "rail": "#8f7ec3",
+                "graph-ready": "#40436a",
+                "graph-edge": "#C3A5FF",
+                "chart-1": "#C3A5FF",
+                "chart-4": "#89BBFF"
+              },
+              "images": {
+                "light": "images/orbit-day.png",
+                "dark": "images/orbit-night.png"
+              }
+            },
+            {
+              "id": "river",
+              "name": {
+                "zh": "05 樱川线 · 樱川桥",
+                "en": "05 Cherry River · Cherry Bridge"
+              },
+              "light": {
+                "surface": "#fcf7f8",
+                "primary": "#AC315A",
+                "primary-container": "#f5e6eb",
+                "on-primary-container": "#172941",
+                "selection": "#f3e2e8",
+                "on-selection": "#112337",
+                "inverse-primary": "#FFA2C1",
+                "rail": "#c56f8c",
+                "graph-ready": "#f0dae1",
+                "graph-edge": "#AC315A",
+                "chart-1": "#AC315A",
+                "chart-5": "#164ECA"
+              },
+              "dark": {
+                "surface": "#1a253b",
+                "primary": "#FFA2C1",
+                "on-primary": "#540D29",
+                "primary-container": "#4c4159",
+                "on-primary-container": "#F1F7FF",
+                "selection": "#3e3951",
+                "on-selection": "#FFF6EE",
+                "inverse-primary": "#AC315A",
+                "rail": "#b97c98",
+                "graph-ready": "#4f425a",
+                "graph-edge": "#FFA2C1",
+                "chart-1": "#FFA2C1",
+                "chart-5": "#89BBFF"
+              },
+              "images": {
+                "light": "images/river-day.png",
+                "dark": "images/river-night.png"
+              }
+            }
+          ]
+        },
+        {
+          "id": "density",
+          "name": {
+            "zh": "事项间距",
+            "en": "Row spacing"
+          },
+          "choices": [
+            {
+              "id": "normal",
+              "name": {
+                "zh": "标准",
+                "en": "Standard"
+              }
+            },
+            {
+              "id": "compact",
+              "name": {
+                "zh": "紧凑",
+                "en": "Compact"
+              },
+              "style": {
+                "rows": {
+                  "density": "compact"
+                }
+              }
+            },
+            {
+              "id": "relaxed",
+              "name": {
+                "zh": "宽松",
+                "en": "Relaxed"
+              },
+              "style": {
+                "rows": {
+                  "density": "relaxed"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "check",
+          "name": {
+            "zh": "用对勾代替站点圆心",
+            "en": "Use a check instead of a dot"
+          },
+          "on": {
+            "style": {
+              "checkbox": {
+                "mark": "fill"
+              }
+            }
+          }
+        }
+      ],
       "header": {
         "light": "images/day.png",
         "dark": "images/night.png"
@@ -198,1004 +433,11 @@
         "light": "images/platform-day.png",
         "dark": "images/platform-night.png"
       },
-      "sounds": {
-        "done": "sounds/done.wav",
-        "unlock": "sounds/unlock.wav",
-        "clear": "sounds/clear.wav"
-      },
-      "options": [
-        {
-          "id": "density",
-          "name": {
-            "zh": "事项间距",
-            "en": "Row spacing"
-          },
-          "choices": [
-            {
-              "id": "normal",
-              "name": {
-                "zh": "标准",
-                "en": "Standard"
-              }
-            },
-            {
-              "id": "compact",
-              "name": {
-                "zh": "紧凑",
-                "en": "Compact"
-              },
-              "style": {
-                "rows": {
-                  "density": "compact"
-                }
-              }
-            },
-            {
-              "id": "relaxed",
-              "name": {
-                "zh": "宽松",
-                "en": "Relaxed"
-              },
-              "style": {
-                "rows": {
-                  "density": "relaxed"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "check",
-          "name": {
-            "zh": "用对勾代替站点圆心",
-            "en": "Use a check instead of a dot"
-          },
-          "on": {
-            "style": {
-              "checkbox": {
-                "mark": "fill"
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "next-station-forest",
-      "name": {
-        "zh": "下一站 · 02 松岭线",
-        "en": "Next Station · 02 Pine Ridge"
-      },
-      "base": "default",
-      "light": {
-        "surface": "#f5f9f8",
-        "surface-low": "#EFF3F8",
-        "surface-container": "#E9EFF6",
-        "surface-high": "#E2EAF3",
-        "group": "#FFFFFF",
-        "background-1": "#e9f2f0",
-        "background-2": "#F5F8FB",
-        "background-3": "#F7F9FC",
-        "background-4": "#f9fbfb",
-        "text": "#14243D",
-        "text-variant": "#465A72",
-        "outline": "#5E7288",
-        "outline-variant": "#D4DFEC",
-        "warn": "#924300",
-        "on-warn": "#FFFFFF",
-        "error": "#AE253E",
-        "error-container": "#FFE5EA",
-        "primary": "#006452",
-        "on-primary": "#FFFFFF",
-        "primary-container": "#e0ecea",
-        "on-primary-container": "#172941",
-        "selection": "#dbe9e7",
-        "on-selection": "#112337",
-        "inverse-surface": "#14243D",
-        "on-inverse-surface": "#F7FAFF",
-        "inverse-primary": "#62D9BE",
-        "rail": "#4d9386",
-        "graph-ready": "#d1e3e0",
-        "graph-waiting": "#FFEDD5",
-        "graph-done": "#E3EAF4",
-        "graph-edge": "#006452",
-        "chart-1": "#006452",
-        "chart-2": "#C14C20",
-        "chart-3": "#164ECA",
-        "chart-4": "#7452BA",
-        "chart-5": "#A3346D",
-        "title-font": "Helvetica Neue, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif"
-      },
-      "dark": {
-        "surface": "#16273b",
-        "surface-low": "#101D30",
-        "surface-container": "#17273C",
-        "surface-high": "#21324B",
-        "group": "#142238",
-        "background-1": "#192f41",
-        "background-2": "#0A1425",
-        "background-3": "#091322",
-        "background-4": "#17293d",
-        "text": "#F0F5FF",
-        "text-variant": "#B6C7DD",
-        "outline": "#9AACBF",
-        "outline-variant": "#31465D",
-        "warn": "#FFC47C",
-        "on-warn": "#462400",
-        "error": "#FFADBA",
-        "error-container": "#601B32",
-        "primary": "#62D9BE",
-        "on-primary": "#00382F",
-        "primary-container": "#274e58",
-        "on-primary-container": "#F1F7FF",
-        "selection": "#224350",
-        "on-selection": "#FFF6EE",
-        "inverse-surface": "#E0EDFF",
-        "on-inverse-surface": "#122238",
-        "inverse-primary": "#006452",
-        "rail": "#4ba296",
-        "graph-ready": "#28505a",
-        "graph-waiting": "#463320",
-        "graph-done": "#20334E",
-        "graph-edge": "#62D9BE",
-        "chart-1": "#62D9BE",
-        "chart-2": "#FF986B",
-        "chart-3": "#89BBFF",
-        "chart-4": "#BEA3FF",
-        "chart-5": "#FF9BCD",
-        "title-font": "Helvetica Neue, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif"
-      },
-      "style": {
-        "radius": {
-          "card": 12,
-          "control": 8,
-          "dialog": 18
-        },
-        "cards": "inset",
-        "edge": "line",
-        "separators": "inset",
-        "controls": "default",
-        "title": {
-          "weight": 700,
-          "tracking": 1
-        },
-        "text": {
-          "weight": 400,
-          "leading": "standard"
-        },
-        "icons": "regular",
-        "rows": {
-          "look": "list",
-          "density": "standard",
-          "done": "both"
-        },
-        "checkbox": {
-          "shape": "circle",
-          "stroke": 2,
-          "mark": "dot"
-        },
-        "bar": {
-          "look": "solid",
-          "marker": "underline"
-        },
-        "panels": "solid",
-        "buttons": "filled",
-        "inputs": "outlined",
-        "badges": "tonal",
-        "today": "outline",
-        "graph": {
-          "radius": 8,
-          "edges": "elbow",
-          "width": 3
-        },
-        "motion": {
-          "look": "plain",
-          "speed": 110
-        },
-        "done": "ink"
-      },
-      "folders": {
-        "red": "#D6404B",
-        "orange": "#E95C2A",
-        "amber": "#DD830B",
-        "yellow": "#EAAF12",
-        "lime": "#8BA720",
-        "green": "#359750",
-        "teal": "#008975",
-        "cyan": "#0787AC",
-        "blue": "#235FD6",
-        "indigo": "#424AB3",
-        "purple": "#8855BD",
-        "pink": "#CC4689",
-        "brown": "#995F45",
-        "gray": "#697C93"
-      },
-      "icons": {
-        "next": "icons/next.svg",
-        "calendar": "icons/calendar.svg",
-        "folder": "icons/folder.svg",
-        "done": "icons/done.svg",
-        "graph": "icons/graph.svg",
-        "list": "icons/list.svg",
-        "filter": "icons/filter.svg",
-        "more": "icons/more.svg",
-        "search": "icons/search.svg",
-        "add": "icons/add.svg",
-        "due": "icons/due.svg",
-        "tag": "icons/tag.svg"
-      },
-      "header": {
-        "light": "images/forest-day.png",
-        "dark": "images/forest-night.png"
-      },
-      "empty": {
-        "light": "images/forest-platform-day.png",
-        "dark": "images/forest-platform-night.png"
-      },
-      "sounds": {
-        "done": "sounds/done.wav",
-        "unlock": "sounds/unlock.wav",
-        "clear": "sounds/clear.wav"
-      },
-      "options": [
-        {
-          "id": "density",
-          "name": {
-            "zh": "事项间距",
-            "en": "Row spacing"
-          },
-          "choices": [
-            {
-              "id": "normal",
-              "name": {
-                "zh": "标准",
-                "en": "Standard"
-              }
-            },
-            {
-              "id": "compact",
-              "name": {
-                "zh": "紧凑",
-                "en": "Compact"
-              },
-              "style": {
-                "rows": {
-                  "density": "compact"
-                }
-              }
-            },
-            {
-              "id": "relaxed",
-              "name": {
-                "zh": "宽松",
-                "en": "Relaxed"
-              },
-              "style": {
-                "rows": {
-                  "density": "relaxed"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "check",
-          "name": {
-            "zh": "用对勾代替站点圆心",
-            "en": "Use a check instead of a dot"
-          },
-          "on": {
-            "style": {
-              "checkbox": {
-                "mark": "fill"
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "next-station-bay",
-      "name": {
-        "zh": "下一站 · 03 橘湾线",
-        "en": "Next Station · 03 Citrus Bay"
-      },
-      "base": "default",
-      "light": {
-        "surface": "#fcf7f5",
-        "surface-low": "#EFF3F8",
-        "surface-container": "#E9EFF6",
-        "surface-high": "#E2EAF3",
-        "group": "#FFFFFF",
-        "background-1": "#f8efea",
-        "background-2": "#F5F8FB",
-        "background-3": "#F7F9FC",
-        "background-4": "#fdfaf9",
-        "text": "#14243D",
-        "text-variant": "#465A72",
-        "outline": "#5E7288",
-        "outline-variant": "#D4DFEC",
-        "warn": "#924300",
-        "on-warn": "#FFFFFF",
-        "error": "#AE253E",
-        "error-container": "#FFE5EA",
-        "primary": "#AF430D",
-        "on-primary": "#FFFFFF",
-        "primary-container": "#f5e8e2",
-        "on-primary-container": "#172941",
-        "selection": "#f4e5dd",
-        "on-selection": "#112337",
-        "inverse-surface": "#14243D",
-        "on-inverse-surface": "#F7FAFF",
-        "inverse-primary": "#FFAB78",
-        "rail": "#c77b56",
-        "graph-ready": "#f1ddd3",
-        "graph-waiting": "#FFEDD5",
-        "graph-done": "#DEF3ED",
-        "graph-edge": "#AF430D",
-        "chart-1": "#AF430D",
-        "chart-2": "#164ECA",
-        "chart-3": "#007968",
-        "chart-4": "#7452BA",
-        "chart-5": "#A3346D",
-        "title-font": "Helvetica Neue, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif"
-      },
-      "dark": {
-        "surface": "#1a253a",
-        "surface-low": "#101D30",
-        "surface-container": "#17273C",
-        "surface-high": "#21324B",
-        "group": "#142238",
-        "background-1": "#242c3c",
-        "background-2": "#0A1425",
-        "background-3": "#091322",
-        "background-4": "#1d273b",
-        "text": "#F0F5FF",
-        "text-variant": "#B6C7DD",
-        "outline": "#9AACBF",
-        "outline-variant": "#31465D",
-        "warn": "#FFC47C",
-        "on-warn": "#462400",
-        "error": "#FFADBA",
-        "error-container": "#601B32",
-        "primary": "#FFAB78",
-        "on-primary": "#481E08",
-        "primary-container": "#4c4347",
-        "on-primary-container": "#F1F7FF",
-        "selection": "#3e3b44",
-        "on-selection": "#FFF6EE",
-        "inverse-surface": "#E0EDFF",
-        "on-inverse-surface": "#122238",
-        "inverse-primary": "#AF430D",
-        "rail": "#b98265",
-        "graph-ready": "#4f4448",
-        "graph-waiting": "#463320",
-        "graph-done": "#143A37",
-        "graph-edge": "#FFAB78",
-        "chart-1": "#FFAB78",
-        "chart-2": "#89BBFF",
-        "chart-3": "#58D8BC",
-        "chart-4": "#BEA3FF",
-        "chart-5": "#FF9BCD",
-        "title-font": "Helvetica Neue, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif"
-      },
-      "style": {
-        "radius": {
-          "card": 12,
-          "control": 8,
-          "dialog": 18
-        },
-        "cards": "inset",
-        "edge": "line",
-        "separators": "inset",
-        "controls": "default",
-        "title": {
-          "weight": 700,
-          "tracking": 1
-        },
-        "text": {
-          "weight": 400,
-          "leading": "standard"
-        },
-        "icons": "regular",
-        "rows": {
-          "look": "list",
-          "density": "standard",
-          "done": "both"
-        },
-        "checkbox": {
-          "shape": "circle",
-          "stroke": 2,
-          "mark": "dot"
-        },
-        "bar": {
-          "look": "solid",
-          "marker": "underline"
-        },
-        "panels": "solid",
-        "buttons": "filled",
-        "inputs": "outlined",
-        "badges": "tonal",
-        "today": "outline",
-        "graph": {
-          "radius": 8,
-          "edges": "elbow",
-          "width": 3
-        },
-        "motion": {
-          "look": "plain",
-          "speed": 110
-        },
-        "done": "ink"
-      },
-      "folders": {
-        "red": "#D6404B",
-        "orange": "#E95C2A",
-        "amber": "#DD830B",
-        "yellow": "#EAAF12",
-        "lime": "#8BA720",
-        "green": "#359750",
-        "teal": "#008975",
-        "cyan": "#0787AC",
-        "blue": "#235FD6",
-        "indigo": "#424AB3",
-        "purple": "#8855BD",
-        "pink": "#CC4689",
-        "brown": "#995F45",
-        "gray": "#697C93"
-      },
-      "icons": {
-        "next": "icons/next.svg",
-        "calendar": "icons/calendar.svg",
-        "folder": "icons/folder.svg",
-        "done": "icons/done.svg",
-        "graph": "icons/graph.svg",
-        "list": "icons/list.svg",
-        "filter": "icons/filter.svg",
-        "more": "icons/more.svg",
-        "search": "icons/search.svg",
-        "add": "icons/add.svg",
-        "due": "icons/due.svg",
-        "tag": "icons/tag.svg"
-      },
-      "header": {
-        "light": "images/bay-day.png",
-        "dark": "images/bay-night.png"
-      },
-      "empty": {
-        "light": "images/bay-platform-day.png",
-        "dark": "images/bay-platform-night.png"
-      },
-      "sounds": {
-        "done": "sounds/done.wav",
-        "unlock": "sounds/unlock.wav",
-        "clear": "sounds/clear.wav"
-      },
-      "options": [
-        {
-          "id": "density",
-          "name": {
-            "zh": "事项间距",
-            "en": "Row spacing"
-          },
-          "choices": [
-            {
-              "id": "normal",
-              "name": {
-                "zh": "标准",
-                "en": "Standard"
-              }
-            },
-            {
-              "id": "compact",
-              "name": {
-                "zh": "紧凑",
-                "en": "Compact"
-              },
-              "style": {
-                "rows": {
-                  "density": "compact"
-                }
-              }
-            },
-            {
-              "id": "relaxed",
-              "name": {
-                "zh": "宽松",
-                "en": "Relaxed"
-              },
-              "style": {
-                "rows": {
-                  "density": "relaxed"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "check",
-          "name": {
-            "zh": "用对勾代替站点圆心",
-            "en": "Use a check instead of a dot"
-          },
-          "on": {
-            "style": {
-              "checkbox": {
-                "mark": "fill"
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "next-station-orbit",
-      "name": {
-        "zh": "下一站 · 04 星轨线",
-        "en": "Next Station · 04 Orbit"
-      },
-      "base": "default",
-      "light": {
-        "surface": "#f9f7fc",
-        "surface-low": "#EFF3F8",
-        "surface-container": "#E9EFF6",
-        "surface-high": "#E2EAF3",
-        "group": "#FFFFFF",
-        "background-1": "#f2eff8",
-        "background-2": "#F5F8FB",
-        "background-3": "#F7F9FC",
-        "background-4": "#fbfafd",
-        "text": "#14243D",
-        "text-variant": "#465A72",
-        "outline": "#5E7288",
-        "outline-variant": "#D4DFEC",
-        "warn": "#924300",
-        "on-warn": "#FFFFFF",
-        "error": "#AE253E",
-        "error-container": "#FFE5EA",
-        "primary": "#6440B2",
-        "on-primary": "#FFFFFF",
-        "primary-container": "#ece8f6",
-        "on-primary-container": "#172941",
-        "selection": "#e9e4f4",
-        "on-selection": "#112337",
-        "inverse-surface": "#14243D",
-        "on-inverse-surface": "#F7FAFF",
-        "inverse-primary": "#C3A5FF",
-        "rail": "#9379c9",
-        "graph-ready": "#e3ddf1",
-        "graph-waiting": "#FFEDD5",
-        "graph-done": "#DEF3ED",
-        "graph-edge": "#6440B2",
-        "chart-1": "#6440B2",
-        "chart-2": "#C14C20",
-        "chart-3": "#007968",
-        "chart-4": "#164ECA",
-        "chart-5": "#A3346D",
-        "title-font": "Helvetica Neue, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif"
-      },
-      "dark": {
-        "surface": "#18253d",
-        "surface-low": "#101D30",
-        "surface-container": "#17273C",
-        "surface-high": "#21324B",
-        "group": "#142238",
-        "background-1": "#202b46",
-        "background-2": "#0A1425",
-        "background-3": "#091322",
-        "background-4": "#1b2740",
-        "text": "#F0F5FF",
-        "text-variant": "#B6C7DD",
-        "outline": "#9AACBF",
-        "outline-variant": "#31465D",
-        "warn": "#FFC47C",
-        "on-warn": "#462400",
-        "error": "#FFADBA",
-        "error-container": "#601B32",
-        "primary": "#C3A5FF",
-        "on-primary": "#2D145C",
-        "primary-container": "#3e4168",
-        "on-primary-container": "#F1F7FF",
-        "selection": "#343a5c",
-        "on-selection": "#FFF6EE",
-        "inverse-surface": "#E0EDFF",
-        "on-inverse-surface": "#122238",
-        "inverse-primary": "#6440B2",
-        "rail": "#8f7ec3",
-        "graph-ready": "#40436a",
-        "graph-waiting": "#463320",
-        "graph-done": "#143A37",
-        "graph-edge": "#C3A5FF",
-        "chart-1": "#C3A5FF",
-        "chart-2": "#FF986B",
-        "chart-3": "#58D8BC",
-        "chart-4": "#89BBFF",
-        "chart-5": "#FF9BCD",
-        "title-font": "Helvetica Neue, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif"
-      },
-      "style": {
-        "radius": {
-          "card": 12,
-          "control": 8,
-          "dialog": 18
-        },
-        "cards": "inset",
-        "edge": "line",
-        "separators": "inset",
-        "controls": "default",
-        "title": {
-          "weight": 700,
-          "tracking": 1
-        },
-        "text": {
-          "weight": 400,
-          "leading": "standard"
-        },
-        "icons": "regular",
-        "rows": {
-          "look": "list",
-          "density": "standard",
-          "done": "both"
-        },
-        "checkbox": {
-          "shape": "circle",
-          "stroke": 2,
-          "mark": "dot"
-        },
-        "bar": {
-          "look": "solid",
-          "marker": "underline"
-        },
-        "panels": "solid",
-        "buttons": "filled",
-        "inputs": "outlined",
-        "badges": "tonal",
-        "today": "outline",
-        "graph": {
-          "radius": 8,
-          "edges": "elbow",
-          "width": 3
-        },
-        "motion": {
-          "look": "plain",
-          "speed": 110
-        },
-        "done": "ink"
-      },
-      "folders": {
-        "red": "#D6404B",
-        "orange": "#E95C2A",
-        "amber": "#DD830B",
-        "yellow": "#EAAF12",
-        "lime": "#8BA720",
-        "green": "#359750",
-        "teal": "#008975",
-        "cyan": "#0787AC",
-        "blue": "#235FD6",
-        "indigo": "#424AB3",
-        "purple": "#8855BD",
-        "pink": "#CC4689",
-        "brown": "#995F45",
-        "gray": "#697C93"
-      },
-      "icons": {
-        "next": "icons/next.svg",
-        "calendar": "icons/calendar.svg",
-        "folder": "icons/folder.svg",
-        "done": "icons/done.svg",
-        "graph": "icons/graph.svg",
-        "list": "icons/list.svg",
-        "filter": "icons/filter.svg",
-        "more": "icons/more.svg",
-        "search": "icons/search.svg",
-        "add": "icons/add.svg",
-        "due": "icons/due.svg",
-        "tag": "icons/tag.svg"
-      },
-      "header": {
-        "light": "images/orbit-day.png",
-        "dark": "images/orbit-night.png"
-      },
-      "empty": {
-        "light": "images/orbit-platform-day.png",
-        "dark": "images/orbit-platform-night.png"
-      },
-      "sounds": {
-        "done": "sounds/done.wav",
-        "unlock": "sounds/unlock.wav",
-        "clear": "sounds/clear.wav"
-      },
-      "options": [
-        {
-          "id": "density",
-          "name": {
-            "zh": "事项间距",
-            "en": "Row spacing"
-          },
-          "choices": [
-            {
-              "id": "normal",
-              "name": {
-                "zh": "标准",
-                "en": "Standard"
-              }
-            },
-            {
-              "id": "compact",
-              "name": {
-                "zh": "紧凑",
-                "en": "Compact"
-              },
-              "style": {
-                "rows": {
-                  "density": "compact"
-                }
-              }
-            },
-            {
-              "id": "relaxed",
-              "name": {
-                "zh": "宽松",
-                "en": "Relaxed"
-              },
-              "style": {
-                "rows": {
-                  "density": "relaxed"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "check",
-          "name": {
-            "zh": "用对勾代替站点圆心",
-            "en": "Use a check instead of a dot"
-          },
-          "on": {
-            "style": {
-              "checkbox": {
-                "mark": "fill"
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "next-station-river",
-      "name": {
-        "zh": "下一站 · 05 樱川线",
-        "en": "Next Station · 05 Cherry River"
-      },
-      "base": "default",
-      "light": {
-        "surface": "#fcf7f8",
-        "surface-low": "#EFF3F8",
-        "surface-container": "#E9EFF6",
-        "surface-high": "#E2EAF3",
-        "group": "#FFFFFF",
-        "background-1": "#f8edf1",
-        "background-2": "#F5F8FB",
-        "background-3": "#F7F9FC",
-        "background-4": "#fdfafb",
-        "text": "#14243D",
-        "text-variant": "#465A72",
-        "outline": "#5E7288",
-        "outline-variant": "#D4DFEC",
-        "warn": "#924300",
-        "on-warn": "#FFFFFF",
-        "error": "#AE253E",
-        "error-container": "#FFE5EA",
-        "primary": "#AC315A",
-        "on-primary": "#FFFFFF",
-        "primary-container": "#f5e6eb",
-        "on-primary-container": "#172941",
-        "selection": "#f3e2e8",
-        "on-selection": "#112337",
-        "inverse-surface": "#14243D",
-        "on-inverse-surface": "#F7FAFF",
-        "inverse-primary": "#FFA2C1",
-        "rail": "#c56f8c",
-        "graph-ready": "#f0dae1",
-        "graph-waiting": "#FFEDD5",
-        "graph-done": "#DEF3ED",
-        "graph-edge": "#AC315A",
-        "chart-1": "#AC315A",
-        "chart-2": "#C14C20",
-        "chart-3": "#007968",
-        "chart-4": "#7452BA",
-        "chart-5": "#164ECA",
-        "title-font": "Helvetica Neue, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif"
-      },
-      "dark": {
-        "surface": "#1a253b",
-        "surface-low": "#101D30",
-        "surface-container": "#17273C",
-        "surface-high": "#21324B",
-        "group": "#142238",
-        "background-1": "#242b42",
-        "background-2": "#0A1425",
-        "background-3": "#091322",
-        "background-4": "#1d273d",
-        "text": "#F0F5FF",
-        "text-variant": "#B6C7DD",
-        "outline": "#9AACBF",
-        "outline-variant": "#31465D",
-        "warn": "#FFC47C",
-        "on-warn": "#462400",
-        "error": "#FFADBA",
-        "error-container": "#601B32",
-        "primary": "#FFA2C1",
-        "on-primary": "#540D29",
-        "primary-container": "#4c4159",
-        "on-primary-container": "#F1F7FF",
-        "selection": "#3e3951",
-        "on-selection": "#FFF6EE",
-        "inverse-surface": "#E0EDFF",
-        "on-inverse-surface": "#122238",
-        "inverse-primary": "#AC315A",
-        "rail": "#b97c98",
-        "graph-ready": "#4f425a",
-        "graph-waiting": "#463320",
-        "graph-done": "#143A37",
-        "graph-edge": "#FFA2C1",
-        "chart-1": "#FFA2C1",
-        "chart-2": "#FF986B",
-        "chart-3": "#58D8BC",
-        "chart-4": "#BEA3FF",
-        "chart-5": "#89BBFF",
-        "title-font": "Helvetica Neue, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif"
-      },
-      "style": {
-        "radius": {
-          "card": 12,
-          "control": 8,
-          "dialog": 18
-        },
-        "cards": "inset",
-        "edge": "line",
-        "separators": "inset",
-        "controls": "default",
-        "title": {
-          "weight": 700,
-          "tracking": 1
-        },
-        "text": {
-          "weight": 400,
-          "leading": "standard"
-        },
-        "icons": "regular",
-        "rows": {
-          "look": "list",
-          "density": "standard",
-          "done": "both"
-        },
-        "checkbox": {
-          "shape": "circle",
-          "stroke": 2,
-          "mark": "dot"
-        },
-        "bar": {
-          "look": "solid",
-          "marker": "underline"
-        },
-        "panels": "solid",
-        "buttons": "filled",
-        "inputs": "outlined",
-        "badges": "tonal",
-        "today": "outline",
-        "graph": {
-          "radius": 8,
-          "edges": "elbow",
-          "width": 3
-        },
-        "motion": {
-          "look": "plain",
-          "speed": 110
-        },
-        "done": "ink"
-      },
-      "folders": {
-        "red": "#D6404B",
-        "orange": "#E95C2A",
-        "amber": "#DD830B",
-        "yellow": "#EAAF12",
-        "lime": "#8BA720",
-        "green": "#359750",
-        "teal": "#008975",
-        "cyan": "#0787AC",
-        "blue": "#235FD6",
-        "indigo": "#424AB3",
-        "purple": "#8855BD",
-        "pink": "#CC4689",
-        "brown": "#995F45",
-        "gray": "#697C93"
-      },
-      "icons": {
-        "next": "icons/next.svg",
-        "calendar": "icons/calendar.svg",
-        "folder": "icons/folder.svg",
-        "done": "icons/done.svg",
-        "graph": "icons/graph.svg",
-        "list": "icons/list.svg",
-        "filter": "icons/filter.svg",
-        "more": "icons/more.svg",
-        "search": "icons/search.svg",
-        "add": "icons/add.svg",
-        "due": "icons/due.svg",
-        "tag": "icons/tag.svg"
-      },
-      "header": {
-        "light": "images/river-day.png",
-        "dark": "images/river-night.png"
-      },
-      "empty": {
-        "light": "images/river-platform-day.png",
-        "dark": "images/river-platform-night.png"
-      },
-      "sounds": {
-        "done": "sounds/done.wav",
-        "unlock": "sounds/unlock.wav",
-        "clear": "sounds/clear.wav"
-      },
-      "options": [
-        {
-          "id": "density",
-          "name": {
-            "zh": "事项间距",
-            "en": "Row spacing"
-          },
-          "choices": [
-            {
-              "id": "normal",
-              "name": {
-                "zh": "标准",
-                "en": "Standard"
-              }
-            },
-            {
-              "id": "compact",
-              "name": {
-                "zh": "紧凑",
-                "en": "Compact"
-              },
-              "style": {
-                "rows": {
-                  "density": "compact"
-                }
-              }
-            },
-            {
-              "id": "relaxed",
-              "name": {
-                "zh": "宽松",
-                "en": "Relaxed"
-              },
-              "style": {
-                "rows": {
-                  "density": "relaxed"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "check",
-          "name": {
-            "zh": "用对勾代替站点圆心",
-            "en": "Use a check instead of a dot"
-          },
-          "on": {
-            "style": {
-              "checkbox": {
-                "mark": "fill"
-              }
-            }
-          }
-        }
-      ]
+      "images": {
+        "light": "images/city-day.png",
+        "dark": "images/city-night.png"
+      }
     }
   ],
-  "version": "0.2.0"
+  "version": "0.3.0"
 }

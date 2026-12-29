@@ -4,12 +4,12 @@
 
 ![Five routes by day and night](screenshots/lines.png)
 
-Read dependencies like a transit diagram. On the default line, blue stops are ready, amber stops are waiting and mint stops are done. Switching lines changes the train above large mobile titles, the scenery and the platform in empty lists.
+One station, five lines. The silver train with five colours above large mobile titles and Central Station in empty lists stay the same. Switch lines to highlight a new track and landmark in the background and recolour the controls and graph. On the default line, blue stops are ready, amber stops are waiting and mint stops are done.
 
 ## How to use
 
 1. In Settings → Plugins → Add plugin, install `Oahgnoh/nexttodo-next-station` from GitHub. Alternatively, download `plugin.zip` from [Releases](https://github.com/Oahgnoh/nexttodo-next-station/releases/latest) and install it from a file. Enable the plugin.
-2. In Settings → Appearance, select a theme starting with Next Station. Day and night artwork follows the app’s light and dark modes.
+2. In Settings → Appearance, select Next Station, then pick a destination under Theme options → Switch line. Day and night artwork follows the app’s light and dark modes.
 3. Open a folder with dependencies and switch to the graph. Finish a prerequisite and the tasks that become ready change colour.
 4. For audio, select the theme sound under completion sounds. Enable the additional theme sounds for unlock and clear chimes.
 
@@ -17,18 +17,18 @@ Read dependencies like a transit diagram. On the default line, blue stops are re
 
 ## Settings
 
-One installation gives you all five routes:
+Five lines in one theme, starting on Skyline:
 
-- 01 Skyline: a cobalt commuter train on a city viaduct.
-- 02 Pine Ridge: a jade mountain train on a stone bridge. Ready stops are green and completed ones are slate blue.
-- 03 Citrus Bay: an orange express passing a lighthouse by the sea.
-- 04 Orbit: a violet suspended monorail above an observatory.
-- 05 Cherry River: a crimson streetcar passing cherry blossoms and tiled roofs.
+- 01 Skyline → Cloud Tower: a cobalt viaduct and a city skyline.
+- 02 Pine Ridge → Pine Valley: pines and a stone bridge. Ready stops are green and completed ones are slate blue.
+- 03 Citrus Bay → Beacon Bay: a lighthouse and a sailboat at sunset.
+- 04 Orbit → Observatory: a violet sky and a hilltop dome.
+- 05 Cherry River → Cherry Bridge: a red bridge, lanterns and cherry blossoms.
 
-Upgrading from 0.1.0? The original theme is now Skyline. If you used the jade line, select Pine Ridge in Appearance instead of using the old Line colour option. Row spacing and check marks are still available in Theme options. Options are local to this device.
+**Upgrading from 0.2.0?** The five entries are now one theme, retaining Skyline’s ID. If you used another line, reselect Next Station, then choose your old line under Switch line. Row spacing and check marks are still available independently. Options are local to this device.
 
 ## FAQ
 
-**Where is the train?** The banner appears above large mobile titles, not on wide desktop windows, calendars or graphs. The empty platform also appears in empty folders and searches with no results. It does not imply all tasks are finished.
+**Where is the train?** The banner appears above large mobile titles, not on wide desktop windows, calendars or graphs. The platform also appears in empty folders and searches with no results. It does not imply all tasks are finished. The map is a decorative backdrop; lists and panels may cover it.
 
 **Does it change my tasks?** No. All assets are local and the theme has no scripts, network access or task permissions.

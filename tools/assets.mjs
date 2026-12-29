@@ -4,7 +4,7 @@ import { Resvg } from '@resvg/resvg-js';
 import '../design/lines.js';
 
 for (const d of ['images', 'sounds', 'icons']) mkdirSync(d, { recursive: true });
-const { routes, landscape, platform, mix } = globalThis.nextStationArt;
+const { routes, banner, platform, backdrop, mix } = globalThis.nextStationArt;
 const line = (d, stroke, w=1) => `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 
 const manifest = JSON.parse(readFileSync('tools/theme.json', 'utf8'));
@@ -28,7 +28,6 @@ function palette(route, i, night) {
     'graph-edge': a, 'graph-ready': tint(night ? .25 : .18),
     'graph-done': route.key === 'forest' ? (night ? '#20334E' : '#E3EAF4') : theme['graph-done'],
     rail: tint(.7), 'surface': tint(night ? .025 : .04),
-    'background-1': tint(night ? .07 : .085), 'background-4': tint(night ? .04 : .025),
   };
   const slot = ['','chart-3','chart-2','chart-4','chart-5'][i];
   colors[slot] = theme['chart-1'];
@@ -36,29 +35,35 @@ function palette(route, i, night) {
   return colors;
 }
 
-function pictures(i, isHeader) {
+function pictures(prefix, width, draw) {
   const pair = {};
   for (const [mode, night] of [['light',0],['dark',1]]) {
-    const name = [i ? routes[i].key : '', isHeader ? '' : 'platform', night ? 'night' : 'day'].filter(Boolean).join('-');
-    const path = 'images/' + name + '.png';
-    const svg = isHeader ? landscape(i,night) : platform(i,night);
-    const image = new Resvg(svg, {fitTo: {mode:'width',value:isHeader ? 1440 : 480}}).render();
+    const path = `images/${prefix}${night ? 'night' : 'day'}.png`;
+    const image = new Resvg(draw(night), {fitTo: {mode:'width',value:width}}).render();
     writeFileSync(path,image.asPng());
     pair[mode] = path;
   }
   return pair;
 }
 
-manifest.themes = routes.map((route,i) => {
+// Only page images and colour overrides belong in a choice. Header and empty
+// are properties of the single theme in NextTodo 1.3. Never set background-1:
+// the host gives gradient colours precedence over the page image.
+base.header = pictures('',1440,banner);
+base.empty = pictures('platform-',480,platform);
+const choices = routes.map((route,i) => {
   const num = String(i + 1).padStart(2, '0');
+  const overrides = mode => Object.fromEntries(Object.entries(palette(route,i,mode==='dark'))
+    .filter(([key,value]) => base[mode][key] !== value));
   return {
-    ...base,
-    id: i ? 'next-station-' + route.key : base.id,
-    name: {zh: '下一站 · ' + num + ' ' + route.name, en: 'Next Station · ' + num + ' ' + route.en},
-    light: palette(route,i,false), dark: palette(route,i,true),
-    header: pictures(i,true), empty: pictures(i,false),
+    id: route.key,
+    name: {zh: `${num} ${route.name} · ${route.stop}`, en: `${num} ${route.en} · ${route.destination}`},
+    ...(i ? {light: overrides('light'), dark: overrides('dark')} : {}),
+    images: pictures(route.key+'-',1440,night=>backdrop(i,night)),
   };
 });
+base.images = choices[0].images;
+base.options.unshift({id:'line',name:{zh:'换乘线路',en:'Switch line'},choices});
 writeFileSync('plugin.json', JSON.stringify(manifest,null,2) + '\n');
 
 const train='M5 16V6Q5 3 9 3H15Q19 3 19 6V16Q19 18 17 18H7Q5 18 5 16ZM5 11H19M8 18L5 21M16 18L19 21M9 21H15M9 6H15M8.5 14.5H9M15 14.5H15.5';
